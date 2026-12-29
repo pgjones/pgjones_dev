@@ -39,6 +39,7 @@ COPY --from=frontend /frontend/build/ /app/backend/templates/svelte/
 
 RUN gzip --keep --recursive /app/backend/static/*
 
+# hadolint ignore=DL3066
 USER nobody
 
 ARG CI_COMMIT_SHA
