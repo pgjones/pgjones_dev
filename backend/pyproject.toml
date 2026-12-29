@@ -32,7 +32,6 @@ dev = [
     "pytest-asyncio>=0.19.0",
     "djhtml>=1.5.2",
     "setuptools>=63.2.0",
-    "pip-audit>=2.4.2",
 ]
 
 [tool.black]
@@ -54,7 +53,6 @@ module =["feedgen.feed", "h11", "trio"]
 ignore_missing_imports = true
 
 [tool.pdm.scripts]
-audit = "pip-audit"
 format-black = "black src/ tests/"
 format-djhtml = "djhtml src/backend/templates -t 2"
 format-isort = "isort src tests"

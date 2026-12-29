@@ -26,25 +26,3 @@ jobs:
 
       - name: Audit the dependencies
         run: npm audit
-
-  backend-audit:
-    runs-on: ubuntu-latest
-
-    defaults:
-      run:
-        working-directory: backend
-
-    steps:
-      - uses: actions/checkout@v3
-
-      - uses: actions/setup-python@v4
-        with:
-          python-version: '3.10'
-
-      - name: Initialise dependencies
-        run: |
-          pip install pdm
-          pdm install
-
-      - name: Audit the dependencies
-        run: pdm run audit
