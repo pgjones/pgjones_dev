@@ -30,7 +30,7 @@ ENV PATH=/ve/bin:${PATH}
 RUN pip install --no-cache-dir pdm
 
 COPY backend/pdm.lock backend/pyproject.toml /app/
-RUN pdm install --prod --no-lock --no-editable
+RUN pdm install --prod --frozen-lockfile --no-editable
 
 COPY backend/src/ /app/
 COPY --from=frontend /frontend/buildjs/ /app/backend/static/_app/
